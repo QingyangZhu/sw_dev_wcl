@@ -1,0 +1,17 @@
+{
+  "name": "rbac-research-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RBAC menu and permission management demo for a multi-agent research collaboration platform.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "init-db": "node src/init-db.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.5.0",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2"
+  }
+}

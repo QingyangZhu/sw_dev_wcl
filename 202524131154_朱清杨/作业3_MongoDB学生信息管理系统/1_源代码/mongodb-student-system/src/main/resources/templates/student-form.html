@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mode == 'create' ? '新增学生' : '编辑学生'}">学生表单</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <section class="hero compact">
+        <div>
+            <span class="eyebrow">Student Form</span>
+            <h1 th:text="${mode == 'create' ? '新增学生信息' : '编辑学生信息'}">学生信息</h1>
+            <p>填写研究生档案信息，数据将保存到 MongoDB students 集合。</p>
+        </div>
+        <a class="text-light-btn" th:href="@{/}">返回列表</a>
+    </section>
+
+    <section class="panel">
+        <form class="student-form"
+              th:object="${student}"
+              th:action="${mode == 'create' ? '/students' : '/students/' + student.id}"
+              method="post">
+            <label>
+                学号
+                <input th:field="*{studentNo}" placeholder="例如 202524131154">
+                <span class="error" th:if="${#fields.hasErrors('studentNo')}" th:errors="*{studentNo}"></span>
+            </label>
+            <label>
+                姓名
+                <input th:field="*{name}" placeholder="学生姓名">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </label>
+            <label>
+                班级
+                <input th:field="*{className}" placeholder="25级软件工程1班">
+                <span class="error" th:if="${#fields.hasErrors('className')}" th:errors="*{className}"></span>
+            </label>
+            <label>
+                研究方向
+                <input th:field="*{researchDirection}" placeholder="多Agent软件开发">
+                <span class="error" th:if="${#fields.hasErrors('researchDirection')}" th:errors="*{researchDirection}"></span>
+            </label>
+            <label>
+                已修学分
+                <input th:field="*{credits}" type="number" min="0" max="100">
+                <span class="error" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></span>
+            </label>
+            <label>
+                邮箱
+                <input th:field="*{email}" placeholder="name@example.com">
+                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </label>
+            <label>
+                手机
+                <input th:field="*{phone}" placeholder="13800000000">
+            </label>
+            <label>
+                导师
+                <input th:field="*{advisor}" placeholder="王成良">
+            </label>
+            <label class="wide">
+                课题项目
+                <input th:field="*{project}" placeholder="分布式多Agent科研协同平台">
+            </label>
+            <label>
+                入学日期
+                <input th:field="*{joinedAt}" type="date">
+            </label>
+            <label>
+                状态
+                <select th:field="*{status}">
+                    <option value="在读">在读</option>
+                    <option value="休学">休学</option>
+                    <option value="毕业">毕业</option>
+                </select>
+            </label>
+            <div class="form-actions">
+                <button class="primary-btn" type="submit">保存</button>
+                <a class="text-btn" th:href="@{/}">取消</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MongoDB学生信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="hero">
+        <div>
+            <span class="eyebrow">MongoDB Case Study</span>
+            <h1>科研团队学生信息管理系统</h1>
+            <p>基于 Java Spring Boot 与 MongoDB，实现研究生信息的新增、查询、修改和删除。</p>
+        </div>
+        <a class="primary-btn" th:href="@{/students/new}">新增学生</a>
+    </section>
+
+    <section class="metrics">
+        <article>
+            <span>学生总数</span>
+            <strong th:text="${total}">0</strong>
+            <p>MongoDB students 集合记录数</p>
+        </article>
+        <article>
+            <span>数据库</span>
+            <strong>MongoDB</strong>
+            <p>research_student_db</p>
+        </article>
+        <article>
+            <span>核心功能</span>
+            <strong>CRUD</strong>
+            <p>增删改查与关键词检索</p>
+        </article>
+    </section>
+
+    <section class="toolbar">
+        <form th:action="@{/}" method="get">
+            <input name="keyword" th:value="${keyword}" placeholder="按姓名、学号、研究方向搜索">
+            <button type="submit">查询</button>
+            <a class="text-btn" th:href="@{/}">重置</a>
+        </form>
+    </section>
+
+    <div class="toast" th:if="${message}" th:text="${message}"></div>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>学生信息列表</h2>
+                <p>展示科研团队研究生档案，可直接进行编辑和删除。</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>学号</th>
+                    <th>姓名</th>
+                    <th>班级</th>
+                    <th>研究方向</th>
+                    <th>学分</th>
+                    <th>导师</th>
+                    <th>课题项目</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.studentNo}"></td>
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.className}"></td>
+                    <td th:text="${student.researchDirection}"></td>
+                    <td th:text="${student.credits}"></td>
+                    <td th:text="${student.advisor}"></td>
+                    <td th:text="${student.project}"></td>
+                    <td><span class="status" th:text="${student.status}"></span></td>
+                    <td class="actions">
+                        <a th:href="@{/students/{id}/edit(id=${student.id})}">编辑</a>
+                        <form th:action="@{/students/{id}/delete(id=${student.id})}" method="post"
+                              onsubmit="return confirm('确认删除该学生信息吗？');">
+                            <button type="submit">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="9" class="empty">暂无匹配数据</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

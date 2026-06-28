@@ -1,0 +1,10 @@
+flowchart TB
+    user[用户交互层<br/>导师/研究生/审查员/管理员] --> gateway[API网关层<br/>鉴权/限流/日志/路由]
+    gateway --> biz[业务服务层<br/>项目管理/任务管理/权限管理/文档管理]
+    biz --> orchestrator[Agent协同层<br/>任务规划/调度/结果融合/质量审查]
+    orchestrator --> agents[专业Agent集群<br/>文献/实验/代码/数据/论文/审查]
+    agents --> model[模型与知识层<br/>大模型API/RAG/向量检索/文档解析]
+    biz --> data[数据存储层<br/>MySQL/MongoDB/Redis/对象存储]
+    model --> data
+    orchestrator --> mq[消息队列<br/>异步任务/失败重试/状态通知]
+    mq --> agents

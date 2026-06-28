@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant U as 用户
+    participant P as 任务规划Agent
+    participant O as 调度器
+    participant L as 文献Agent
+    participant E as 实验Agent
+    participant C as 代码Agent
+    participant D as 数据分析Agent
+    participant W as 写作Agent
+    participant Q as 质量审查Agent
+
+    U->>P: 提交科研目标
+    P->>O: 拆分子任务与依赖关系
+    O->>L: 分派文献调研任务
+    O->>E: 分派实验设计任务
+    L-->>O: 返回文献卡片和证据
+    E-->>O: 返回实验方案
+    O->>C: 生成代码与测试脚本
+    C-->>O: 返回代码结果
+    O->>D: 分析实验数据
+    D-->>O: 返回图表和结论
+    O->>W: 生成论文或报告草稿
+    W-->>O: 返回初稿
+    O->>Q: 事实、引用和风险审查
+    Q-->>U: 输出审查意见和最终成果

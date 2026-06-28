@@ -1,0 +1,19 @@
+.runtime/
+.tools/
+node_modules/
+**/node_modules/
+**/data/*.sqlite
+**/server.log
+**/server.err.log
+**/app.log
+**/app.err.log
+**/target/
+
+*.log
+*.tmp
+*.zip
+*.msi
+*.exe
+
+# Office temporary files
+~$*
